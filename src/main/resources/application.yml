@@ -5,6 +5,9 @@ spring:
     name: plan-the-week-api
   profiles:
     default: dev   # set SPRING_PROFILES_ACTIVE=prod on the server
+  jackson:
+    deserialization:
+      accept-float-as-int: false   # reject 2.5 servings instead of saving 2
   jpa:
     open-in-view: false
     hibernate:
