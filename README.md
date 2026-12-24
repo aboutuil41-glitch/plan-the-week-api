@@ -25,6 +25,19 @@ Flyway applies the files in `src/main/resources/db/migration` at startup. Never
 edit a migration that has already run: add a new one. Tests use their own
 throwaway PostgreSQL container.
 
+## API
+
+| Method | Path | Does |
+|---|---|---|
+| GET | `/api/recipes?page=0&size=20` | List recipes, newest first |
+| GET | `/api/recipes/{id}` | Read one |
+| POST | `/api/recipes` | Create |
+| PUT | `/api/recipes/{id}` | Replace `name`, `servings` and `notes` |
+| DELETE | `/api/recipes/{id}` | Delete |
+
+Errors use the ProblemDetail format. There is no login yet, so anyone who can
+reach the API can change any recipe.
+
 ## Modules
 
 Each package under `com.plantheweek` is a module: `accounts`, `recipes`,
