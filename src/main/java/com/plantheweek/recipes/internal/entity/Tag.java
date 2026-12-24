@@ -1,4 +1,4 @@
-package com.plantheweek.recipes;
+package com.plantheweek.recipes.internal.entity;
 
 import com.plantheweek.shared.AuditedEntity;
 
