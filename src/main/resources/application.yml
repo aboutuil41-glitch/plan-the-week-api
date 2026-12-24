@@ -1,0 +1,20 @@
+# Settings shared by every profile. Never put secrets here: read them from
+# environment variables, for example ${DB_PASSWORD}.
+spring:
+  application:
+    name: plan-the-week-api
+  profiles:
+    default: dev   # set SPRING_PROFILES_ACTIVE=prod on the server
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

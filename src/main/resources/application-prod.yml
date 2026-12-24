@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+# One JSON object per line, so log tools can search the fields.
+logging:
+  structured:
+    format:
+      console: ecs
+  level:
+    root: INFO
