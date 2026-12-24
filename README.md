@@ -31,3 +31,8 @@ Each package under `com.plantheweek` is a module: `accounts`, `recipes`,
 `planner`, `shopping`, `discover`, `moderation`. `ModularityTests` fails if a
 module uses another module's internal classes. `shared` holds code every module
 can use, such as `AuditedEntity`.
+
+Inside a module, everything lives under `internal`, split into `controller`,
+`service`, `repository`, `entity`, `dto` and `mapper`. Other modules cannot use
+it. Whatever a module offers to the others goes directly in its own package, for
+example `com.plantheweek.recipes`.

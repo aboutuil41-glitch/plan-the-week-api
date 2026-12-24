@@ -1,4 +1,4 @@
-package com.plantheweek.recipes;
+package com.plantheweek.recipes.internal.entity;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.plantheweek.PostgresTestConfiguration;
+import com.plantheweek.recipes.internal.repository.TagRepository;
 
 import jakarta.persistence.EntityManager;
 
