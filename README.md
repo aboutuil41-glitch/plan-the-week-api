@@ -32,8 +32,21 @@ throwaway PostgreSQL container.
 | GET | `/api/recipes?page=0&size=20` | List recipes, newest first |
 | GET | `/api/recipes/{id}` | Read one |
 | POST | `/api/recipes` | Create |
-| PUT | `/api/recipes/{id}` | Replace `name`, `servings` and `notes` |
+| PUT | `/api/recipes/{id}` | Replace everything, including the ingredients |
 | DELETE | `/api/recipes/{id}` | Delete |
+
+A recipe needs at least one ingredient. `unit` and `notes` are optional:
+
+```json
+{
+  "name": "Harira",
+  "servings": 6,
+  "ingredients": [
+    { "name": "Chickpeas", "amount": 200, "unit": "g" },
+    { "name": "Tomatoes", "amount": 4 }
+  ]
+}
+```
 
 Errors use the ProblemDetail format. There is no login yet, so anyone who can
 reach the API can change any recipe.

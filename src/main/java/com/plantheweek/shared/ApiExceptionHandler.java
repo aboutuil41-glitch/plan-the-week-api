@@ -29,6 +29,14 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
 	}
 
+	/** Anything unexpected. The details go to the log only, never to the client. */
+	// TODO PW-53: let Spring Security's AccessDeniedException through, or it becomes a 500.
+	@ExceptionHandler
+	ProblemDetail handleUnexpected(Exception exception) {
+		logger.error("Unexpected error", exception);
+		return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong.");
+	}
+
 	/** Invalid request body: lists each wrong field. */
 	@Override
 	protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException exception,
