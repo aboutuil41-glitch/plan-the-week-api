@@ -13,7 +13,9 @@ Docker running.
 - `prod`: JSON logs, health status only. Set `SPRING_PROFILES_ACTIVE=prod`
 
 Secrets come from environment variables and are never committed. `prod` needs
-`DB_URL` (`jdbc:postgresql://host:5432/name`), `DB_USERNAME` and `DB_PASSWORD`.
+`DB_URL` (`jdbc:postgresql://host:5432/name`), `DB_USERNAME`, `DB_PASSWORD`,
+`JWT_SECRET` (random, at least 32 characters) and `CORS_ALLOWED_ORIGINS` (the
+website's address).
 
 ## Database
 
@@ -29,11 +31,21 @@ throwaway PostgreSQL container.
 
 | Method | Path | Does |
 |---|---|---|
+| POST | `/api/auth/signup` | Create an account: `email`, `password`, `displayName` |
+| POST | `/api/auth/login` | Get an access token and a refresh token |
+| POST | `/api/auth/refresh` | Swap a `refreshToken` for a new pair |
+| POST | `/api/auth/logout` | Revoke a `refreshToken` |
+| GET | `/api/users/me` | The logged-in user |
 | GET | `/api/recipes?page=0&size=20` | List recipes, newest first |
 | GET | `/api/recipes/{id}` | Read one |
 | POST | `/api/recipes` | Create |
 | PUT | `/api/recipes/{id}` | Replace everything, including the ingredients |
 | DELETE | `/api/recipes/{id}` | Delete |
+
+Everything except `/api/auth` and the health check needs the header
+`Authorization: Bearer <accessToken>`. Access tokens last 15 minutes. Refresh
+tokens last 7 days and work once. In `dev`, restarting the app makes old access
+tokens invalid: refresh or log in again.
 
 A recipe needs at least one ingredient. `unit` and `notes` are optional:
 
@@ -48,8 +60,8 @@ A recipe needs at least one ingredient. `unit` and `notes` are optional:
 }
 ```
 
-Errors use the ProblemDetail format. There is no login yet, so anyone who can
-reach the API can change any recipe.
+Errors use the ProblemDetail format. Recipes have no owner yet, so any logged-in
+user can see and change every recipe.
 
 ## Modules
 

@@ -1,5 +1,6 @@
 package com.plantheweek;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -12,7 +13,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest
+@SpringBootTest(properties = { "JWT_SECRET=only-for-tests-only-for-tests-1234", "CORS_ALLOWED_ORIGINS=https://example.com" })
 @AutoConfigureMockMvc
 @ActiveProfiles("prod")
 @Import(PostgresTestConfiguration.class)
@@ -31,6 +32,6 @@ class ActuatorTests {
 
 	@Test
 	void environmentIsNotExposed() throws Exception {
-		mvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
+		mvc.perform(get("/actuator/env").with(jwt())).andExpect(status().isNotFound());
 	}
 }
